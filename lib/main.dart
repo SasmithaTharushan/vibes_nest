@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vibes_nest/firebase_options.dart';
 import 'package:vibes_nest/pages/home.dart';
+import 'package:vibes_nest/pages/intro_page.dart';
 import 'package:vibes_nest/pages/welcome_screen.dart';
 import 'package:vibes_nest/services/app_services.dart';
 import 'package:vibes_nest/services/auth_service.dart';
@@ -87,7 +88,7 @@ class _AuthGateState extends State<AuthGate> {
               body: Center(child: CircularProgressIndicator()));
         }
         final user = snapshot.data;
-        if (user == null) return const WelcomeScreen();
+        if (user == null) return const IntroGate(child: WelcomeScreen());
         _migrateOnce(context, user);
         return HomePage(key: ValueKey(user.uid));
       },

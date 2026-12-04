@@ -22,7 +22,20 @@ Widget _app(MockFirebaseAuth auth) => AppServices(
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  testWidgets('First launch shows a skippable introduction', (tester) async {
+    await tester.pumpWidget(_app(MockFirebaseAuth()));
+    await tester.pumpAndSettle();
+    expect(find.text('Step 1 of 3'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+    expect(find.text('Step 2 of 3'), findsOneWidget);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in'), findsOneWidget);
+  });
+
   testWidgets('Signed-out users see the welcome screen', (tester) async {
+    SharedPreferences.setMockInitialValues({'intro_seen': true});
     await tester.pumpWidget(_app(MockFirebaseAuth()));
     await tester.pumpAndSettle();
     expect(find.textContaining('Welcome to Vibes Nest', findRichText: true),
