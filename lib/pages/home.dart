@@ -212,12 +212,10 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: GestureDetector(
-          onTap: () => _navigateTo(context, 'Profile'),
-          child: const Padding(
-            padding: EdgeInsets.all(8.0),
-            child: Icon(Icons.person_3_rounded, color: Colors.black),
-          ),
+        leading: IconButton(
+          tooltip: 'Your profile',
+          onPressed: () => _navigateTo(context, 'Profile'),
+          icon: const Icon(Icons.person_3_rounded, color: Colors.black),
         ),
         actions: [
           IconButton(
@@ -228,17 +226,15 @@ class _HomePageState extends State<HomePage> {
               MaterialPageRoute(builder: (context) => const CrisisHelpPage()),
             ),
           ),
-          GestureDetector(
-            onTap: () {
+          IconButton(
+            tooltip: 'Your garden',
+            onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const GardenPage()),
               );
             },
-            child: const Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Icon(Icons.park_outlined),
-            ),
+            icon: const Icon(Icons.park_outlined),
           ),
         ],
         title: const Text(
@@ -335,36 +331,41 @@ class _HomePageState extends State<HomePage> {
     required Color color,
     required IconData image,
   }) {
-    return GestureDetector(
-      onTap: () => _navigateTo(context, title),
-      child: Container(
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        padding: const EdgeInsets.all(20),
-        margin: const EdgeInsets.only(bottom: 16),
-        child: Row(
-          children: [
-            Icon(image, size: 60, color: Colors.white),
-            const SizedBox(width: 20),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white)),
-                  Text(subtitle,
-                      style:
-                          const TextStyle(fontSize: 16, color: Colors.white70)),
-                ],
-              ),
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: GestureDetector(
+          onTap: () => _navigateTo(context, title),
+          child: Container(
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(16),
             ),
-          ],
-        ),
+            padding: const EdgeInsets.all(20),
+            margin: const EdgeInsets.only(bottom: 16),
+            child: Row(
+              children: [
+                Icon(image, size: 60, color: Colors.white),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title,
+                          style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white)),
+                      Text(subtitle,
+                          style:
+                              const TextStyle(fontSize: 16, color: Colors.white70)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+      ),
+    ),
       ),
     );
   }

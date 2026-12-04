@@ -54,6 +54,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Sasmitha'), findsOneWidget);
     expect(find.text('Vibes Nest'), findsOneWidget);
+    expect(find.byTooltip('Your profile'), findsOneWidget);
+    expect(find.byTooltip('Your garden'), findsOneWidget);
   });
 
   testWidgets('Stay Calm walks through all five grounding steps',

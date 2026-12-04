@@ -59,54 +59,59 @@ class LibraryPage extends StatelessWidget {
         child: ListView.builder(
           itemCount: books.length,
           itemBuilder: (context, index) {
-            return GestureDetector(
-              onTap: () => _openBook(books[index]['url']!),
-              child: Card(
-                elevation: 4,
-                margin: const EdgeInsets.only(bottom: 16),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ClipRRect(
-                      borderRadius:
-                          const BorderRadius.vertical(top: Radius.circular(16)),
-                      child: FadeInImage.assetNetwork(
-                        placeholder: 'assets/placeholder.jpg',
-                        image: books[index]['image']!,
-                        height: 200,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                        imageErrorBuilder: (context, error, stackTrace) {
-                          return Image.asset(
-                            'assets/placeholder.jpg',
+            return MergeSemantics(
+              child: Semantics(
+                button: true,
+                child: GestureDetector(
+                  onTap: () => _openBook(books[index]['url']!),
+                  child: Card(
+                    elevation: 4,
+                    margin: const EdgeInsets.only(bottom: 16),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ClipRRect(
+                          borderRadius:
+                              const BorderRadius.vertical(top: Radius.circular(16)),
+                          child: FadeInImage.assetNetwork(
+                            placeholder: 'assets/placeholder.jpg',
+                            image: books[index]['image']!,
                             height: 200,
                             width: double.infinity,
                             fit: BoxFit.cover,
-                          );
-                        },
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            books[index]['title']!,
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.bold),
+                            imageErrorBuilder: (context, error, stackTrace) {
+                              return Image.asset(
+                                'assets/placeholder.jpg',
+                                height: 200,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              );
+                            },
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            books[index]['description']!,
-                            style: const TextStyle(color: Colors.black54),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                books[index]['title']!,
+                                style: const TextStyle(
+                                    fontSize: 20, fontWeight: FontWeight.bold),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                books[index]['description']!,
+                                style: const TextStyle(color: Colors.black54),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             );
