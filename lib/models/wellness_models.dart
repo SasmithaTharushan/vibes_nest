@@ -270,3 +270,56 @@ class GardenStats {
   static String dayKey(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 }
+
+/// Mood over the last seven days, compared with the seven days before.
+class WeeklyMood {
+  const WeeklyMood({required this.checkIns, this.average, this.previousAverage});
+
+  final int checkIns;
+
+  /// Mean mood from 0 (low) to 2 (good); null when there were no check-ins.
+  final double? average;
+  final double? previousAverage;
+
+  factory WeeklyMood.from(Iterable<MoodEntry> moods, DateTime now) {
+    final weekAgo = now.subtract(const Duration(days: 7));
+    final twoWeeksAgo = now.subtract(const Duration(days: 14));
+    final thisWeek = <int>[];
+    final lastWeek = <int>[];
+    for (final m in moods) {
+      if (m.createdAt.isAfter(weekAgo)) {
+        thisWeek.add(m.mood);
+      } else if (m.createdAt.isAfter(twoWeeksAgo)) {
+        lastWeek.add(m.mood);
+      }
+    }
+    double? mean(List<int> values) => values.isEmpty
+        ? null
+        : values.reduce((a, b) => a + b) / values.length;
+    return WeeklyMood(
+      checkIns: thisWeek.length,
+      average: mean(thisWeek),
+      previousAverage: mean(lastWeek),
+    );
+  }
+
+  String get message {
+    final current = average;
+    if (current == null) return 'No check-ins in the last 7 days.';
+    final feeling = current >= 1.5
+        ? 'mostly good'
+        : current >= 0.75
+            ? 'mostly okay'
+            : 'often low';
+    final before = previousAverage;
+    final trend = before == null
+        ? ''
+        : current - before > 0.25
+            ? ' That is better than the week before.'
+            : before - current > 0.25
+                ? ' That is lower than the week before.'
+                : ' That is about the same as the week before.';
+    final count = checkIns == 1 ? '1 check-in' : '$checkIns check-ins';
+    return '$count, $feeling.$trend';
+  }
+}

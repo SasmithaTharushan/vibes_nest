@@ -11,6 +11,7 @@ import 'package:vibes_nest/services/app_services.dart';
 import 'package:vibes_nest/services/auth_service.dart';
 import 'package:vibes_nest/services/companion_ai.dart';
 import 'package:vibes_nest/services/local_migration.dart';
+import 'package:vibes_nest/services/text_size.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +25,7 @@ Future<void> main() async {
         ? const AndroidPlayIntegrityProvider()
         : const AndroidDebugProvider(),
   );
+  await TextSize.load();
   runApp(AppServices(
     authService: AuthService(FirebaseAuth.instance, FirebaseFirestore.instance),
     companionAi: GeminiCompanionAi(),
@@ -43,6 +45,7 @@ class VibesNestApp extends StatelessWidget {
         colorSchemeSeed: const Color(0xff296e48),
         useMaterial3: true,
       ),
+      builder: TextSize.apply,
       home: const AuthGate(),
     );
   }

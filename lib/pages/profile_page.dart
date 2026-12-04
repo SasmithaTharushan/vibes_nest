@@ -7,6 +7,7 @@ import 'package:vibes_nest/pages/faq_page.dart';
 import 'package:vibes_nest/pages/progress_tracker.dart';
 import 'package:vibes_nest/services/app_services.dart';
 import 'package:vibes_nest/services/auth_service.dart';
+import 'package:vibes_nest/services/text_size.dart';
 import 'package:vibes_nest/widgets/profile_widget.dart';
 import 'package:vibes_nest/widgets/text_prompt_dialog.dart';
 
@@ -53,6 +54,26 @@ class _ProfilePageState extends State<ProfilePage> {
     } on AuthFailure catch (e) {
       if (mounted) _toast(e.message);
     }
+  }
+
+  Future<void> _chooseTextSize() async {
+    final size = await showDialog<TextSize>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Text size'),
+        children: [
+          for (final option in TextSize.values)
+            ListTile(
+              title: Text(option.label),
+              trailing: option == TextSize.current.value
+                  ? const Icon(Icons.check)
+                  : null,
+              onTap: () => Navigator.pop(context, option),
+            ),
+        ],
+      ),
+    );
+    if (size != null) await TextSize.choose(size);
   }
 
   Future<void> _resendVerification() async {
@@ -175,6 +196,11 @@ class _ProfilePageState extends State<ProfilePage> {
             icon: Icons.bar_chart,
             title: 'My Progress',
             onTap: () => _open(const ProgressTrackerPage()),
+          ),
+          ProfileWidget(
+            icon: Icons.format_size,
+            title: 'Text size',
+            onTap: _chooseTextSize,
           ),
           ProfileWidget(
             icon: Icons.help_outline,

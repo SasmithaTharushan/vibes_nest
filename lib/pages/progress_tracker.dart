@@ -19,9 +19,11 @@ class ProgressTrackerPage extends StatelessWidget {
         foregroundColor: Colors.white,
       ),
       body: StreamBuilder<List<MoodEntry>>(
-        stream: repo.watchMoods(),
+        stream: repo.watchMoods(limit: 100),
         builder: (context, snapshot) {
-          final moods = snapshot.data ?? const <MoodEntry>[];
+          final all = snapshot.data ?? const <MoodEntry>[];
+          // The chart stays readable with 30; the weekly summary uses them all.
+          final moods = all.length > 30 ? all.sublist(all.length - 30) : all;
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -60,6 +62,14 @@ class ProgressTrackerPage extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.grey))
               else ...[
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.calendar_view_week),
+                    title: const Text('Your week'),
+                    subtitle: Text(WeeklyMood.from(all, DateTime.now()).message),
+                  ),
+                ),
+                const SizedBox(height: 16),
                 Text('Last ${moods.length} check-ins',
                     style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 12),

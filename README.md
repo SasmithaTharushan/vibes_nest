@@ -88,6 +88,12 @@ They cover crisis messages never reaching the AI, offline and timeout fallback,
 sleep maths across midnight, community hugs and reports, garden streaks, data
 migration, account deletion, and the help directory. CI runs them on every push.
 
+Security rules are tested against the Firestore emulator (needs Java 21):
+
+```bash
+cd rules-tests && npm ci && npm run test:emulator
+```
+
 ## 🚀 Getting started
 
 ```bash
